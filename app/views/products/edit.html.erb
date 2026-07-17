@@ -1,0 +1,8 @@
+<h1>Edit <%= @product.name %></h1>
+
+<%= link_to "Back", products_path %>
+
+<div id="edit_product_form">
+    <br/>
+    <%= render "form", product: @product %>
+</div>

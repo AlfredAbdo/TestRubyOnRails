@@ -1,0 +1,6 @@
+ar:
+  products:
+   index:
+     title: "المنتجات"
+   search:
+     title: "البحث للمنتجات مع: %{query}"

@@ -1,0 +1,17 @@
+<%= link_to "Back", products_path %>
+
+<%= link_to "Login", new_session_path unless authenticated? %>
+
+<h1><%= t ".title", query: @query %></h1>
+
+<div id="products">
+    <% @products.each do |product| %>
+      <div>
+        <!--<a href="<%= product_path(product.id) %>"><%= product.name %></a>-->
+        <%= link_to product.name, product_path(product.id) %>
+      </div>
+    <% end %>
+</div>
+
+<br/>
+<%= link_to "Add Product", new_product_path if authenticated? %>

@@ -1,0 +1,22 @@
+<%= link_to "Login", new_session_path unless authenticated? %>
+
+<h1><%= t ".title" %></h1>
+
+<div id="search_products">
+  <%= form_with url: search_products_path, method: :get, class: "centered_vertical" do |form|%>
+    <%= form.md_filled_text_field :query, label: "Search for a product", required: true %>
+    <%= form.md_submit "Search" %>
+  <% end %>
+</div>
+<br/>
+<div id="products">
+    <% @products.each do |product| %>
+      <div>
+        <!--<a href="<%= product_path(product.id) %>"><%= product.name %></a>-->
+        <%= link_to product.name, product_path(product.id) %>
+      </div>
+    <% end %>
+</div>
+
+<br/>
+<%= link_to "Add Product", new_product_path if authenticated? %>
